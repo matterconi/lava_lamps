@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount, onDestroy } from 'svelte';
   import p5 from 'p5';
-  import { Sketch } from './lib/sketch'; // la tua funzione p5
+  import { Sketch } from './lib/Sketch'; // la tua funzione p5
 
   let container: HTMLDivElement;
   let p5Instance: p5;
