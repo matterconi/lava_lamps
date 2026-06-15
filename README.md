@@ -1,47 +1,58 @@
-# Svelte + TS + Vite
+# Lava Lamps
 
-This template should help get you started developing with Svelte and TypeScript in Vite.
+Generative lava-lamp sketch built with Svelte, TypeScript, p5.js, and marching squares.
 
-## Recommended IDE Setup
+## Repository
 
-[VS Code](https://code.visualstudio.com/) + [Svelte](https://marketplace.visualstudio.com/items?itemName=svelte.svelte-vscode).
+- GitHub: [github.com/matterconi/lava_lamps](https://github.com/matterconi/lava_lamps)
 
-## Need an official Svelte framework?
+## Features
 
-Check out [SvelteKit](https://github.com/sveltejs/kit#readme), which is also powered by Vite. Deploy anywhere with its serverless-first approach and adapt to various platforms, with out of the box support for TypeScript, SCSS, and Less, and easily-added support for mdsvex, GraphQL, PostCSS, Tailwind CSS, and more.
+- p5.js canvas embedded in a Svelte app
+- Moving metaball-style circles
+- Marching squares contour extraction
+- Filled lava shapes with glowing contour lines
+- TypeScript classes for circles, sketch setup, and contour rendering
+- Lightweight Vite setup for fast iteration
 
-## Technical considerations
+## Tech Stack
 
-**Why use this over SvelteKit?**
+- Svelte 5
+- TypeScript
+- Vite
+- p5.js
+- Marching squares
 
-- It brings its own routing solution which might not be preferable for some users.
-- It is first and foremost a framework that just happens to use Vite under the hood, not a Vite app.
+## Getting Started
 
-This template contains as little as possible to get started with Vite + TypeScript + Svelte, while taking into account the developer experience with regards to HMR and intellisense. It demonstrates capabilities on par with the other `create-vite` templates and is a good starting point for beginners dipping their toes into a Vite + Svelte project.
+Install dependencies:
 
-Should you later need the extended capabilities and extensibility provided by SvelteKit, the template has been structured similarly to SvelteKit so that it is easy to migrate.
+```bash
+npm install
+```
 
-**Why `global.d.ts` instead of `compilerOptions.types` inside `jsconfig.json` or `tsconfig.json`?**
+Run the development server:
 
-Setting `compilerOptions.types` shuts out all other types not explicitly listed in the configuration. Using triple-slash references keeps the default TypeScript setting of accepting type information from the entire workspace, while also adding `svelte` and `vite/client` type information.
+```bash
+npm run dev
+```
 
-**Why include `.vscode/extensions.json`?**
+Open the local URL printed by Vite.
 
-Other templates indirectly recommend extensions via the README, but this file allows VS Code to prompt the user to install the recommended extension upon opening the project.
+## Scripts
 
-**Why enable `allowJs` in the TS template?**
+```bash
+npm run dev
+npm run build
+npm run preview
+npm run check
+```
 
-While `allowJs: false` would indeed prevent the use of `.js` files in the project, it does not prevent the use of JavaScript syntax in `.svelte` files. In addition, it would force `checkJs: false`, bringing the worst of both worlds: not being able to guarantee the entire codebase is TypeScript, and also having worse typechecking for the existing JavaScript. In addition, there are valid use cases in which a mixed codebase may be relevant.
+## Project Structure
 
-**Why is HMR not preserving my local component state?**
-
-HMR state preservation comes with a number of gotchas! It has been disabled by default in both `svelte-hmr` and `@sveltejs/vite-plugin-svelte` due to its often surprising behavior. You can read the details [here](https://github.com/rixo/svelte-hmr#svelte-hmr).
-
-If you have state that's important to retain within a component, consider creating an external store which would not be replaced by HMR.
-
-```ts
-// store.ts
-// An extremely simple external store
-import { writable } from 'svelte/store'
-export default writable(0)
+```text
+src/App.svelte              Svelte shell mounting the p5 sketch
+src/lib/Sketch.ts           p5 setup and draw loop
+src/lib/Circle.ts           Moving circle model
+src/lib/MarchingSquares.ts  Contour and lava-shape rendering
 ```
